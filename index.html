@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scentia | Precision Bio-Symmetry</title>
+    <meta name="description" content="Clinical-grade emotional regulation through personalized synthetic pheromone recreation.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Cinematic Loader -->
+    <div id="cinematic-loader">
+        <div class="loader-content">
+            <div class="loader-brand">SCENTIA BIOTECH</div>
+            <div class="loader-status">Initializing Bio-Symmetry Engine...</div>
+            <div class="loader-progress-bar">
+                <div class="loader-progress-fill"></div>
+            </div>
+            <div class="loader-percentage">0%</div>
+            <div class="loader-logs">
+                <div class="log-line" id="log-1"></div>
+                <div class="log-line" id="log-2"></div>
+                <div class="log-line" id="log-3"></div>
+            </div>
+            <div class="loader-welcome">WELCOME TO THE LAB.</div>
+        </div>
+    </div>
+
+    <!-- Universal Modal Overlay -->
+    <div id="modal-overlay" class="glass-modal-overlay">
+        <div class="modal-container">
+            <button id="modal-close" class="modal-close-btn">&times;</button>
+            <div id="modal-content-area"></div>
+        </div>
+    </div>
+
+    <!-- Global Vault Door Transition Overlay -->
+    <div id="vault-overlay">
+        <!-- Interior Lab Background (revealed after doors open) -->
+        <div id="vault-interior-bg"><img id="vault-interior-img" src="" alt=""></div>
+
+        <!-- Left Door Panel -->
+        <div class="vault-panel vault-panel-left">
+            <span class="vault-panel-label">RESTRICTED</span>
+        </div>
+
+        <!-- Right Door Panel -->
+        <div class="vault-panel vault-panel-right">
+            <span class="vault-panel-label">ACCESS</span>
+        </div>
+
+        <!-- Laser Security Grid -->
+        <div id="vault-laser-grid"></div>
+
+        <!-- Center Seam Glow -->
+        <div id="vault-seam"></div>
+
+        <!-- Cryogenic Fog -->
+        <div id="vault-fog"></div>
+
+        <!-- Biometric Keypad -->
+        <div id="vault-keypad">
+            <div id="vault-keypad-screen">LOCKED</div>
+            <div class="keypad-buttons">
+                <div class="keypad-btn" style="background:#1a1e26;"></div>
+                <div class="keypad-btn" style="background:#ff323240;"></div>
+                <div class="keypad-btn" style="background:#1a1e26;"></div>
+                <div class="keypad-btn" style="background:#ff323240;"></div>
+                <div class="keypad-btn" style="background:#1a1e26;"></div>
+                <div class="keypad-btn" style="background:#ff323240;"></div>
+                <div class="keypad-btn" style="background:#ff323240;"></div>
+                <div class="keypad-btn" style="background:#1a1e26;"></div>
+                <div class="keypad-btn" style="background:#ff323240;"></div>
+            </div>
+        </div>
+
+        <!-- Sector Label shown on reveal -->
+        <div id="vault-sector-label"></div>
+    </div>
+
+    <!-- Floating Patent Badge -->
+    <div class="patent-badge" style="position: fixed; bottom: 2rem; left: 2rem; background: rgba(5,7,10,0.8); border: 1px solid var(--border); padding: 1rem; border-radius: 4px; backdrop-filter: blur(10px); z-index: 50; display: flex; align-items: center; gap: 1rem; opacity: 0.6; transition: opacity 0.3s;">
+        <svg viewBox="0 0 24 24" width="24" height="24" stroke="var(--accent)" stroke-width="1.5" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        <div>
+            <div style="font-family: var(--font-tech); font-size: 0.7rem; color: var(--text-high); letter-spacing: 0.1em; margin-bottom: 0.2rem;">⬡ PATENT PENDING</div>
+            <div style="font-size: 0.6rem; color: var(--text-low);">US App. No. 63/XXX,XXX</div>
+        </div>
+    </div>
+
+    <!-- Interactive Background Elements -->
+    <div class="cursor-glow"></div>
+    <div class="bio-blob blob-1"></div>
+    <div class="bio-blob blob-2"></div>
+    <div class="bio-blob blob-3"></div>
+
+    <div class="bg-stack">
+        <div class="bg-layer active" data-bg="deck"><img src="assets/scentia_pitch_deck_bg_1777634198744.png" alt=""></div>
+        <div class="bg-layer" data-bg="hero"><img src="assets/scentia_clinical_molecule_hero_1777318804850.png" alt=""></div>
+        <div class="bg-layer" data-bg="problem"><img src="assets/scentia_bg_problem_live_neurons_1777382976699.png" alt=""></div>
+        <div class="bg-layer" data-bg="solution"><img src="assets/scentia_wearable_kit_product_1777318530190.png" alt=""></div>
+        <div class="bg-layer" data-bg="science"><img src="assets/scentia_bg_limbic_glow_1777319120677.png" alt=""></div>
+        <div class="bg-layer" data-bg="metrics"><img src="assets/scentia_bg_metrics_1777379032790.png" alt=""></div>
+        <div class="bg-layer" data-bg="composition"><img src="assets/scentia_peace_bottle_1777319316672.png" alt=""></div>
+        <div class="bg-layer" data-bg="spectrum"><img src="assets/scentia_spectrum_bg_1777371289242.png" alt=""></div>
+        <div class="bg-layer" data-bg="testimonials"><img src="assets/scentia_bg_testimonials_1777379047071.png" alt=""></div>
+        <div class="bg-layer" data-bg="vision"><img src="assets/scentia_roadmap_visualization_1777319733176.png" alt=""></div>
+        <div class="bg-layer" data-bg="comparison"><img src="assets/scentia_bg_comparison_1777379062686.png" alt=""></div>
+        <div class="bg-layer" data-bg="pricing"><img src="assets/scentia_ripple_diffusion_1777318818640.png" alt=""></div>
+        <div class="bg-layer" data-bg="trust"><img src="assets/scentia_trust_security_chip_1777319747070.png" alt=""></div>
+        <div class="bg-layer" data-bg="council"><img src="assets/scentia_bg_council_1777379078942.png" alt=""></div>
+    </div>
+    <div class="mist"></div>
+
+    <aside class="sector-nav">
+        <div class="sector-dot active" data-sector="deck"><span>00</span></div>
+        <div class="sector-dot" data-sector="hero"><span>01</span></div>
+        <div class="sector-dot" data-sector="problem"><span>02</span></div>
+        <div class="sector-dot" data-sector="solution"><span>03</span></div>
+        <div class="sector-dot" data-sector="science"><span>04</span></div>
+        <div class="sector-dot" data-sector="composition"><span>05</span></div>
+        <div class="sector-dot" data-sector="spectrum"><span>06</span></div>
+        <div class="sector-dot" data-sector="vision"><span>07</span></div>
+        <div class="sector-dot" data-sector="pricing"><span>08</span></div>
+        <div class="sector-dot" data-sector="council"><span>09</span></div>
+        <div class="sector-dot" data-sector="trust"><span>10</span></div>
+    </aside>
+
+    <nav class="nav-clinical">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <div class="logo" style="letter-spacing: 0.5em; font-weight: 300; font-size: 0.8rem;">SCENTIA</div>
+                <div class="nav-cta">
+                    <button class="btn-clinical" id="beta-btn">
+                        Beta Protocol 04
+                        <span class="bracket-bottom-left"></span>
+                        <span class="bracket-bottom-right"></span>
+                        <span class="scan-line"></span>
+                    </button>
+                </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Section 0: Pitch Deck -->
+        <section id="deck" class="active">
+            <div class="container">
+                <div style="text-align: center; margin-bottom: 3rem;">
+                    <div class="glass-tag"><span class="label">SECTOR 00 // THE DECK</span></div>
+                    <h2 class="h-l">Institutional <br><span class="text-gradient">Briefing.</span></h2>
+                </div>
+                
+                <div class="deck-viewer-container">
+                    <div class="deck-viewer-frame">
+                        <!-- Holographic Presentation Mockup -->
+                        <div class="deck-slide">
+                            <div class="slide-content">
+                                <div class="slide-header">SCENTIA BIOTECH // PITCH DECK v2.4</div>
+                                <div class="slide-body">
+                                    <div class="slide-visual">
+                                        <svg viewBox="0 0 200 120" width="100%">
+                                            <rect x="20" y="20" width="160" height="80" rx="2" fill="rgba(168,195,188,0.05)" stroke="var(--border)" stroke-dasharray="2,2"/>
+                                            <text x="100" y="65" text-anchor="middle" fill="var(--text-low)" font-family="var(--font-tech)" font-size="6">[ EMBEDDED_PROTOCOL_VIEWER ]</text>
+                                            <path d="M40,90 L60,50 L80,70 L100,30 L120,60 L140,40 L160,80" fill="none" stroke="var(--accent)" stroke-width="1" opacity="0.5"/>
+                                        </svg>
+                                    </div>
+                                    <div class="slide-details">
+                                        <h4 style="color: var(--accent); margin-bottom: 0.5rem;">EXECUTIVE SUMMARY</h4>
+                                        <p style="font-size: 0.8rem; color: var(--text-mid); line-height: 1.4;">
+                                            Scentia is the first clinical-grade personal bio-symmetry platform. 
+                                            We bridge the gap between mental health and biological reality using 
+                                            autonomous olfactory intervention.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="slide-footer">
+                                    <span>CONFIDENTIAL // FOR INSTITUTIONAL USE ONLY</span>
+                                    <span>SLIDE 01 / 18</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Real Embed Overlay -->
+                        <div class="deck-embed-overlay" id="deck-overlay">
+                            <div class="overlay-content">
+                                <svg viewBox="0 0 24 24" width="48" height="48" stroke="var(--accent)" stroke-width="1" fill="none" style="margin-bottom: 1.5rem;">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+                                </svg>
+                                <h3 style="font-size: 1rem; margin-bottom: 1rem;">Scentia Pitch Deck.pdf</h3>
+                                <p style="font-size: 0.8rem; color: var(--text-low); margin-bottom: 2rem;">PDF/PPT Embed Interface Initializing...</p>
+                                <button class="btn-clinical" id="open-deck-btn" style="padding: 0.8rem 2rem; font-size: 0.6rem;">
+                                    OPEN SECURE VIEWER
+                                    <span class="bracket-bottom-left"></span>
+                                    <span class="bracket-bottom-right"></span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Real PDF Viewer (Hidden by default) -->
+                        <div id="pdf-viewer-container" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: none; z-index: 10; background: var(--bg-deep);">
+                            <iframe id="deck-iframe" src="" width="100%" height="100%" frameborder="0"></iframe>
+                            <button id="close-pdf-btn" class="btn-clinical" style="position: absolute; top: 1rem; right: 1rem; padding: 0.5rem 1rem; font-size: 0.5rem; background: rgba(0,0,0,0.8); z-index: 11;">
+                                CLOSE VIEWER &times;
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="deck-controls" style="margin-top: 2rem; display: flex; justify-content: center; gap: 1rem;">
+                        <button class="btn-clinical" style="padding: 0.6rem 1.2rem; font-size: 0.6rem;">PREV</button>
+                        <button class="btn-clinical" style="padding: 0.6rem 1.2rem; font-size: 0.6rem;">NEXT</button>
+                        <a id="download-deck-link" href="Scentia Pitch Deck.pdf" download class="btn-clinical" style="padding: 0.6rem 1.2rem; font-size: 0.6rem; border-color: var(--accent); color: var(--accent); text-decoration: none; display: flex; align-items: center;">DOWNLOAD FULL DECK (PDF)</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Hero -->
+        <section id="hero">
+            <div class="container">
+                <div class="hero-content" style="max-width: 800px;">
+                    <div class="glass-tag"><span class="label">SECTOR 01 // GENESIS</span></div>
+                    <h1 class="h-xl"><span class="text-gradient">Bottling</span> <br>The Chemistry of Peace.</h1>
+                    <p style="color: var(--text-mid); font-size: 1.2rem; font-weight: 300; margin-bottom: 3.5rem; max-width: 550px; line-height: 1.4;">
+                        Revolutionizing <span style="color: var(--text-high); font-weight: 500;">emotional regulation</span> through personalized bio-symmetry. Instant limbic intervention in under 5 seconds.
+                    </p>
+                    <div class="btn-group" style="display: flex; gap: 2rem;">
+                        <button class="btn-clinical">
+                            Institutional Inquiry
+                            <span class="bracket-bottom-left"></span>
+                            <span class="bracket-bottom-right"></span>
+                            <span class="scan-line"></span>
+                        </button>
+                        <button class="btn-clinical" style="border-color: transparent; color: var(--text-mid);">
+                            Join the Beta
+                            <span class="bracket-bottom-left"></span>
+                            <span class="bracket-bottom-right"></span>
+                            <span class="scan-line"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Problem -->
+        <section id="problem">
+            <!-- Live Neuron Pulses Overlay -->
+            <div class="neuron-pulses-container" style="position: absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:-1; opacity:0.6;">
+                <svg width="100%" height="100%" viewBox="0 0 1000 1000">
+                    <circle cx="200" cy="300" r="2" fill="var(--accent)" class="synapse-pulse" style="animation-delay: 0s;"></circle>
+                    <circle cx="800" cy="200" r="2" fill="var(--accent)" class="synapse-pulse" style="animation-delay: 1.5s;"></circle>
+                    <circle cx="500" cy="700" r="2" fill="var(--accent)" class="synapse-pulse" style="animation-delay: 3s;"></circle>
+                    <circle cx="100" cy="800" r="2" fill="var(--accent)" class="synapse-pulse" style="animation-delay: 4.5s;"></circle>
+                    <circle cx="900" cy="600" r="2" fill="var(--accent)" class="synapse-pulse" style="animation-delay: 2.2s;"></circle>
+                </svg>
+            </div>
+            <div class="container">
+                <div class="science-split">
+                    <div>
+                        <div class="glass-tag"><span class="label">SECTOR 02 // THE VOID</span></div>
+                        <h2 class="h-l">The Rational <br><span class="text-gradient">Brain Wall.</span></h2>
+                        <p style="color: var(--text-mid); font-weight: 200; font-size: 1.8rem; line-height: 1.3;">
+                            In states of panic or acute distress, the prefrontal cortex—your seat of logic—goes offline. 
+                            <span style="color: var(--text-high); font-weight: 400;">Current solutions</span> require 30+ minutes for systemic absorption.
+                        </p>
+                    </div>
+                    <div class="data-viz">
+                        <div class="data-row">
+                            <span style="font-size: 0.7rem; color: var(--text-low);">Limbic Trigger Delay (Oral)</span>
+                            <div class="data-bar"><div class="data-fill" style="width: 90%; background: #4A5565;"></div></div>
+                            <span style="font-size: 0.6rem; float: right; margin-top: 5px;">1,800s</span>
+                        </div>
+                        <div class="data-row">
+                            <span style="font-size: 0.7rem; color: var(--accent);">Scentia Bio-Symmetry Bypass</span>
+                            <div class="data-bar"><div class="data-fill" style="width: 5%;"></div></div>
+                            <span style="font-size: 0.6rem; float: right; margin-top: 5px; color: var(--accent);">4.8s</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Solution -->
+        <section id="solution">
+            <div class="container">
+                <div style="text-align: center; margin-bottom: 4rem;">
+                    <div class="glass-tag"><span class="label">SECTOR 03 // THE LOOP</span></div>
+                </div>
+                <div class="science-split" style="grid-template-columns: repeat(3, 1fr); gap: 2rem;">
+                    <div class="surgical-card" style="padding: 0; overflow: hidden; position: relative;">
+                        <!-- Animated Fumes Layer -->
+                        <div class="fume-layer" style="position: absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:1; opacity:0.4;">
+                            <svg width="100%" height="100%" viewBox="0 0 200 200">
+                                <filter id="fume-filter">
+                                    <feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="3" seed="1">
+                                        <animate attributeName="seed" from="1" to="100" dur="10s" repeatCount="indefinite" />
+                                    </feTurbulence>
+                                    <feDisplacementMap in="SourceGraphic" scale="15" />
+                                </filter>
+                                <circle cx="100" cy="100" r="80" fill="url(#fume-grad)" filter="url(#fume-filter)" />
+                                <defs>
+                                    <radialGradient id="fume-grad">
+                                        <stop offset="0%" stop-color="rgba(168, 195, 188, 0.4)" />
+                                        <stop offset="100%" stop-color="transparent" />
+                                    </radialGradient>
+                                </defs>
+                            </svg>
+                        <                        <img src="assets/scentia_vial_necklace_capture_1777320009164.png" alt="Vial Necklace Capture" style="width: 100%; height: 200px; object-fit: cover; opacity: 0.8;">
+                        <div style="padding: 2.5rem;">
+                            <h3 style="font-size: 1.2rem; margin-bottom: 1rem;">01. Capture</h3>
+                            <p style="color: var(--text-mid); font-size: 0.9rem;">7-day wearable sensor harvesting VOCs and peak-calm pheromones tailored to your unique biology.</p>
+                        </div>
+                    </div>
+                    <div class="surgical-card" style="padding: 0; overflow: hidden; position: relative;">
+                        <!-- Animated Lab Fumes -->
+                        <div class="fume-layer" style="position: absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:1; opacity:0.3;">
+                            <svg width="100%" height="100%" viewBox="0 0 200 200">
+                                <circle cx="150" cy="100" r="40" fill="rgba(168,195,188,0.3)" class="lab-fume" style="animation-delay: 0s;"></circle>
+                                <circle cx="50" cy="120" r="30" fill="rgba(197, 217, 211, 0.2)" class="lab-fume" style="animation-delay: 2s;"></circle>
+                            </svg>
+                        </div>
+                        <img src="assets/scentia_solution_translate_lab_1777319703506.png" alt="Lab Analysis" style="width: 100%; height: 200px; object-fit: cover; opacity: 0.8;">
+                        <div style="padding: 2.5rem;">
+                            <h3 style="font-size: 1.2rem; margin-bottom: 1rem;">02. Translate</h3>
+                            <p style="color: var(--text-mid); font-size: 0.9rem;">GC-MS Lab Analysis isolating specific 16-androstenes to create a 100% sterile recreation recipe.</p>
+                        </div>
+                    </div>
+                    <div class="surgical-card" style="padding: 0; overflow: hidden; position: relative;">
+                        <!-- Atomizer Projection (Colored Pheromones) -->
+                        <div class="atomizer-layer" style="position: absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:1;">
+                            <svg width="100%" height="100%" viewBox="0 0 200 200">
+                                <g class="mist-spray" style="transform-origin: 100px 100px;">
+                                    <circle cx="100" cy="80" r="2" fill="#A8C3BC" class="mist-particle" style="animation-delay: 0s;"></circle>
+                                    <circle cx="105" cy="75" r="1.5" fill="#C5D9D3" class="mist-particle" style="animation-delay: 0.5s;"></circle>
+                                    <circle cx="95" cy="70" r="1" fill="#A8C3BC" class="mist-particle" style="animation-delay: 1.2s;"></circle>
+                                    <circle cx="110" cy="85" r="2.5" fill="rgba(168,195,188,0.5)" class="mist-particle" style="animation-delay: 0.8s;"></circle>
+                                    <path d="M100,100 Q110,60 120,40" stroke="rgba(168,195,188,0.2)" stroke-width="0.5" fill="none" class="mist-stream"></path>
+                                </g>
+                            </svg>
+                        </div>
+                        <img src="assets/scentia_solution_deploy_hub_1777319718905.png" alt="IoT Hub" style="width: 100%; height: 200px; object-fit: cover; opacity: 0.8;">
+                        <div style="padding: 2.5rem;">
+                            <h3 style="font-size: 1.2rem; margin-bottom: 1rem;">03. Deploy</h3>
+                            <p style="color: var(--text-mid); font-size: 0.9rem;">The Scentia IoT Hub. Triggered via voice or biometric HRV spike. Drops scent in under 5 seconds.</p>
+                        </div>
+                    </div></div>
+                </div>
+
+                <!-- HRV Live Demo Widget -->
+                <div class="hrv-demo-container" style="margin-top: 4rem; padding: 3rem; background: rgba(14, 18, 26, 0.4); border: 1px solid var(--border); border-radius: 8px; position: relative; overflow: hidden;">
+                    <div style="position: absolute; top: 1rem; left: 1rem; font-family: var(--font-tech); font-size: 0.7rem; color: var(--text-low); letter-spacing: 0.2em;">LIVE_HRV_FEED // SIMULATION</div>
+                    <div class="hrv-status" id="hrv-status-text" style="position: absolute; top: 1rem; right: 1rem; font-family: var(--font-tech); font-size: 0.7rem; color: var(--accent); letter-spacing: 0.2em;">BASELINE NORMAL</div>
+                    
+                    <div id="hrv-timer" style="position: absolute; top: 45%; left: 50%; transform: translate(-50%, -50%); font-family: var(--font-tech); font-size: 4rem; color: var(--text-mid); opacity: 0; pointer-events: none; transition: all 0.3s; z-index: 10;">0.0s</div>
+
+                    <svg class="hrv-svg" viewBox="0 0 1000 100" style="width: 100%; height: 100px; margin: 2rem 0; overflow: visible;">
+                        <path id="hrv-path-normal" d="M0,50 L100,50 L120,20 L140,80 L160,50 L300,50 L320,20 L340,80 L360,50 L500,50 L520,20 L540,80 L560,50 L700,50 L720,20 L740,80 L760,50 L900,50 L920,20 L940,80 L960,50 L1000,50" fill="none" stroke="var(--accent)" stroke-width="2" class="hrv-line" />
+                        <path id="hrv-path-spike" d="M0,50 L50,50 L70,10 L90,90 L110,10 L130,90 L150,50 L200,50 L220,10 L240,90 L260,10 L280,90 L300,50 L350,50 L370,10 L390,90 L410,10 L430,90 L450,50 L500,50 L520,10 L540,90 L560,10 L580,90 L600,50 L650,50 L670,10 L690,90 L710,10 L730,90 L750,50 L800,50 L820,10 L840,90 L860,10 L880,90 L900,50 L950,50 L970,10 L990,90 L1000,50" fill="none" stroke="#ff4a4a" stroke-width="2" style="display: none;" class="hrv-line-spike" />
+                    </svg>
+
+                    <div style="text-align: center;">
+                        <button id="trigger-hrv-btn" class="btn-clinical" style="border-color: #ff4a4a; color: #ff4a4a;">
+                            TRIGGER DISTRESS SPIKE
+                            <span class="bracket-bottom-left" style="border-color: #ff4a4a;"></span>
+                            <span class="bracket-bottom-right" style="border-color: #ff4a4a;"></span>
+                            <span class="scan-line"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Science -->
+        <section id="science">
+            <div class="container">
+                <div class="science-split" style="align-items: flex-start;">
+                    <div>
+                        <div class="glass-tag"><span class="label">SECTOR 04 // THE SYNC</span></div>
+                        <h2 class="h-l">Bypassing <br><span class="text-gradient">Cognitive Filters.</span></h2>
+                        <p style="color: var(--text-mid); margin-bottom: 2rem;">
+                            Scent is the only sense wired directly to the amygdala, bypassing cognitive processing. Generic scents lack biological potency. 
+                        </p>
+                        <div class="surgical-card" style="padding: 2rem; border-left: 4px solid var(--accent);">
+                            <h4 style="font-size: 0.8rem; margin-bottom: 0.5rem; color: var(--accent);">MARKETING NOTE // WITTY</h4>
+                            <p style="font-size: 0.9rem; font-style: italic; color: var(--text-mid);">"Think of it as a factory reset for your nervous system. No meditation required."</p>
+                        </div>
+                    </div>
+                    <div style="flex: 1; border: 1px solid var(--border); border-radius: 8px; padding: 2rem; background: rgba(0,0,0,0.3);">
+                        <svg class="olfactory-diagram" viewBox="0 0 400 300" style="width: 100%; height: auto;">
+                            <!-- Nodes -->
+                            <rect x="20" y="130" width="80" height="40" rx="4" fill="rgba(168,195,188,0.1)" stroke="var(--border)" class="path-node" />
+                            <text x="60" y="155" text-anchor="middle" fill="var(--text-mid)" font-family="var(--font-tech)" font-size="10">NOSE</text>
+
+                            <rect x="160" y="130" width="80" height="40" rx="4" fill="rgba(168,195,188,0.1)" stroke="var(--border)" class="path-node" />
+                            <text x="200" y="155" text-anchor="middle" fill="var(--text-mid)" font-family="var(--font-tech)" font-size="10">OLFACTORY BULB</text>
+
+                            <rect x="300" y="130" width="80" height="40" rx="4" fill="rgba(168,195,188,0.2)" stroke="var(--accent)" class="path-node node-amygdala" />
+                            <text x="340" y="155" text-anchor="middle" fill="var(--accent)" font-family="var(--font-tech)" font-size="10">AMYGDALA</text>
+
+                            <rect x="300" y="40" width="80" height="40" rx="4" fill="rgba(168,195,188,0.2)" stroke="var(--accent)" class="path-node node-response" />
+                            <text x="340" y="65" text-anchor="middle" fill="var(--accent)" font-family="var(--font-tech)" font-size="10">EMOTIONAL SHIFT</text>
+
+                            <rect x="160" y="220" width="80" height="40" rx="4" fill="rgba(255,255,255,0.05)" stroke="var(--border)" stroke-dasharray="2,2" />
+                            <text x="200" y="240" text-anchor="middle" fill="var(--text-low)" font-family="var(--font-tech)" font-size="8">THALAMUS</text>
+                            <text x="200" y="250" text-anchor="middle" fill="var(--text-low)" font-family="var(--font-tech)" font-size="8">(BYPASSED)</text>
+
+                            <!-- Arrows -->
+                            <path d="M 100 150 L 140 150" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrow)" class="path-arrow path-1" />
+                            <path d="M 240 150 L 280 150" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrow)" class="path-arrow path-2" />
+                            <path d="M 340 130 L 340 90" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrow)" class="path-arrow path-3" />
+                            
+                            <path d="M 200 170 L 200 210" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,2" marker-end="url(#arrow-dim)" />
+                            
+                            <!-- Arrow Def -->
+                            <defs>
+                                <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+                                    <path d="M0,0 L0,6 L9,3 z" fill="var(--accent)" />
+                                </marker>
+                                <marker id="arrow-dim" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+                                    <path d="M0,0 L0,6 L9,3 z" fill="var(--text-low)" />
+                                </marker>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4.5: Clinical Metrics (NEW) -->
+        <section id="metrics" style="padding: 4rem 0; border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05); background: rgba(5, 7, 10, 0.5);">
+            <div class="container">
+                <div class="glass-tag" style="margin-bottom: 3rem; text-align: center; margin: 0 auto 3rem auto; display: block; width: fit-content;"><span class="label">SECTOR 04.5 // CLINICAL METRICS</span></div>
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; text-align: center;">
+                    <div>
+                        <div class="metric-counter" data-target="14200" style="font-size: 3rem; font-weight: 300; color: var(--accent); margin-bottom: 0.5rem; font-family: var(--font-tech);">0</div>
+                        <div style="font-size: 0.7rem; color: var(--text-mid); letter-spacing: 0.1em;">PHEROMONE PROFILES SYNTHESIZED</div>
+                    </div>
+                    <div>
+                        <div class="metric-counter" data-target="847" style="font-size: 3rem; font-weight: 300; color: var(--accent); margin-bottom: 0.5rem; font-family: var(--font-tech);">0</div>
+                        <div style="font-size: 0.7rem; color: var(--text-mid); letter-spacing: 0.1em;">BETA WAITLIST ACTIVE</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 3rem; font-weight: 300; color: var(--accent); margin-bottom: 0.5rem; font-family: var(--font-tech);"><span class="metric-counter" data-target="4.8" data-decimal="true">0</span>s</div>
+                        <div style="font-size: 0.7rem; color: var(--text-mid); letter-spacing: 0.1em;">AVERAGE ONSET TIME</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 3rem; font-weight: 300; color: var(--accent); margin-bottom: 0.5rem; font-family: var(--font-tech);"><span class="metric-counter" data-target="98.3" data-decimal="true">0</span>%</div>
+                        <div style="font-size: 0.7rem; color: var(--text-mid); letter-spacing: 0.1em;">BIOMARKER MATCH RATE</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Composition (NEW) -->
+        <section id="composition">
+            <div class="container">
+                <div class="science-split" style="gap: 4rem;">
+                    <div style="text-align: right;">
+                        <div class="glass-tag"><span class="label">SECTOR 05 // THE ESSENCE</span></div>
+                        <h2 class="h-l">Molecular <br><span class="text-gradient">Composition.</span></h2>
+                        <div style="margin-top: 3rem;">
+                            <div style="margin-bottom: 2rem;">
+                                <h4 style="font-size: 0.8rem; color: var(--accent);">40% SERENITY ANCHOR</h4>
+                                <p style="font-size: 0.7rem; color: var(--text-low);">Isolated 16-androstenes for instant trust.</p>
+                            </div>
+                            <div style="margin-bottom: 2rem;">
+                                <h4 style="font-size: 0.8rem; color: var(--accent);">30% LIMBIC SYNC</h4>
+                                <p style="font-size: 0.7rem; color: var(--text-low);">HRV-driven release timing.</p>
+                            </div>
+                            <div style="margin-bottom: 2rem;">
+                                <h4 style="font-size: 0.8rem; color: var(--accent);">30% PURE BIODATA</h4>
+                                <p style="font-size: 0.7rem; color: var(--text-low);">100% sterile recreation of your calm state.</p>
+                            </div>
+                            <div style="margin-top: 3rem; padding: 1rem; border: 1px dashed var(--border); color: var(--text-low); font-size: 0.6rem; letter-spacing: 0.1em;">
+                                WARNING: MAY CAUSE EXCESSIVE FEELINGS OF SAFETY AND BIOLOGICAL BELONGING.
+                            </div>
+                        </div>
+                    </div>
+                    <div style="position: relative;">
+                        <img src="assets/scentia_peace_bottle_1777319316672.png" alt="Scentia Bottle of Peace" style="width: 100%; border-radius: 4px;">
+                        <div class="sterility-stamp">
+                            <svg viewBox="0 0 100 100">
+                                <path id="curve" d="M 20, 50 a 30,30 0 1,1 60,0 a 30,30 0 1,1 -60,0" fill="transparent"/>
+                                <text style="font-family: var(--font-tech); font-size: 8px; fill: var(--accent); letter-spacing: 2px;">
+                                    <textPath xlink:href="#curve">100% STERILE BIO-MATCH • SCENTIA •</textPath>
+                                </text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: The Spectrum (NEW) -->
+        <section id="spectrum">
+            <div class="container" style="max-width: 100%;">
+                <div style="text-align: center; margin-bottom: 3rem;">
+                    <div class="glass-tag"><span class="label">SECTOR 06 // THE SPECTRUM</span></div>
+                    <h2 class="h-l">Bio-Symmetry <br><span class="text-gradient">Catalog.</span></h2>
+                </div>
+                
+                <div class="emotion-scroll-container">
+                    <!-- Peace -->
+                    <div class="emotion-card">
+                        <div class="emotion-bottle-wrapper">
+                            <img src="assets/scentia_peace_bottle_1777319316672.png" alt="Peace Bottle" class="bottle-peace">
+                        </div>
+                        <h3 style="margin-top: 1.5rem; font-size: 1.2rem;">Peace</h3>
+                        <p style="font-size: 0.8rem; color: var(--text-mid); margin-bottom: 1.5rem; flex: 1;">The Serenity Anchor. 16-androstenes.</p>
+                        <button class="btn-clinical" style="padding: 0.8rem 1.5rem; font-size: 0.6rem; width: 100%;">
+                            Synthesize
+                            <span class="bracket-bottom-left"></span>
+                            <span class="bracket-bottom-right"></span>
+                            <span class="scan-line"></span>
+                        </button>
+                    </div>
+
+                    <!-- Focus -->
+                    <div class="emotion-card">
+                        <div class="emotion-bottle-wrapper">
+                            <img src="assets/scentia_peace_bottle_1777319316672.png" alt="Focus Bottle" class="bottle-focus">
+                        </div>
+                        <h3 style="margin-top: 1.5rem; font-size: 1.2rem;">Focus</h3>
+                        <p style="font-size: 0.8rem; color: var(--text-mid); margin-bottom: 1.5rem; flex: 1;">Hyper-vigilance isolate. Deep work.</p>
+                        <button class="btn-clinical" style="padding: 0.8rem 1.5rem; font-size: 0.6rem; width: 100%;">
+                            Synthesize
+                            <span class="bracket-bottom-left"></span>
+                            <span class="bracket-bottom-right"></span>
+                            <span class="scan-line"></span>
+                        </button>
+                    </div>
+
+                    <!-- Sleep -->
+                    <div class="emotion-card">
+                        <div class="emotion-bottle-wrapper">
+                            <img src="assets/scentia_peace_bottle_1777319316672.png" alt="Sleep Bottle" class="bottle-sleep">
+                        </div>
+                        <h3 style="margin-top: 1.5rem; font-size: 1.2rem;">Sleep</h3>
+                        <p style="font-size: 0.8rem; color: var(--text-mid); margin-bottom: 1.5rem; flex: 1;">REM induction. Pineal sync.</p>
+                        <button class="btn-clinical" style="padding: 0.8rem 1.5rem; font-size: 0.6rem; width: 100%;">
+                            Synthesize
+                            <span class="bracket-bottom-left"></span>
+                            <span class="bracket-bottom-right"></span>
+                            <span class="scan-line"></span>
+                        </button>
+                    </div>
+
+                    <!-- Confidence -->
+                    <div class="emotion-card">
+                        <div class="emotion-bottle-wrapper">
+                            <img src="assets/scentia_peace_bottle_1777319316672.png" alt="Confidence Bottle" class="bottle-confidence">
+                        </div>
+                        <h3 style="margin-top: 1.5rem; font-size: 1.2rem;">Alpha</h3>
+                        <p style="font-size: 0.8rem; color: var(--text-mid); margin-bottom: 1.5rem; flex: 1;">Cortisol reduction. Peak presence.</p>
+                        <button class="btn-clinical" style="padding: 0.8rem 1.5rem; font-size: 0.6rem; width: 100%;">
+                            Synthesize
+                            <span class="bracket-bottom-left"></span>
+                            <span class="bracket-bottom-right"></span>
+                            <span class="scan-line"></span>
+                        </button>
+                    </div>
+
+                    <!-- Euphoria -->
+                    <div class="emotion-card">
+                        <div class="emotion-bottle-wrapper">
+                            <img src="assets/scentia_peace_bottle_1777319316672.png" alt="Euphoria Bottle" class="bottle-euphoria">
+                        </div>
+                        <h3 style="margin-top: 1.5rem; font-size: 1.2rem;">Euphoria</h3>
+                        <p style="font-size: 0.8rem; color: var(--text-mid); margin-bottom: 1.5rem; flex: 1;">Dopamine bypass. Rapid elevation.</p>
+                        <button class="btn-clinical" style="padding: 0.8rem 1.5rem; font-size: 0.6rem; width: 100%;">
+                            Synthesize
+                            <span class="bracket-bottom-left"></span>
+                            <span class="bracket-bottom-right"></span>
+                            <span class="scan-line"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6.5: Testimonials (NEW) -->
+        <section id="testimonials" style="padding: 6rem 0;">
+            <div class="container">
+                <div class="glass-tag" style="margin-bottom: 2rem;"><span class="label">SECTOR 06.5 // CLINICAL TRIALS</span></div>
+                <h2 style="font-size: 2.5rem; margin-bottom: 4rem;">EFFICACY REPORTS</h2>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div class="surgical-card">
+                        <div style="font-family: var(--font-tech); font-size: 0.8rem; color: var(--accent); margin-bottom: 1.5rem; letter-spacing: 0.1em; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem;">CASE_FILE_0047 // ANONYMIZED</div>
+                        <div style="display: grid; grid-template-columns: 120px 1fr; gap: 1rem; font-size: 0.85rem; color: var(--text-mid); margin-bottom: 1.5rem;">
+                            <div>Subject:</div><div>Female, 34, Anxiety + PTSD (combat adjacent)</div>
+                            <div>Protocol:</div><div>PEACE compound, 30-day trial</div>
+                            <div>Baseline GAD-7:</div><div>18 (Severe)</div>
+                            <div>Post-trial GAD-7:</div><div style="color: var(--accent);">6 (Mild)</div>
+                        </div>
+                        <p style="font-style: italic; font-size: 1.1rem; color: var(--text-high); line-height: 1.6;">"It's the first thing that worked faster than the panic itself."</p>
+                        <button class="btn-clinical" data-modal="case_0047" style="margin-top: 2rem; padding: 0.8rem 1.5rem; font-size: 0.7rem;">READ FULL CASE BRIEF <span class="scan-line"></span></button>
+                    </div>
+                    <div class="surgical-card">
+                        <div style="font-family: var(--font-tech); font-size: 0.8rem; color: var(--accent); margin-bottom: 1.5rem; letter-spacing: 0.1em; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem;">CASE_FILE_0102 // ANONYMIZED</div>
+                        <div style="display: grid; grid-template-columns: 120px 1fr; gap: 1rem; font-size: 0.85rem; color: var(--text-mid); margin-bottom: 1.5rem;">
+                            <div>Subject:</div><div>Male, 41, Chronic Insomnia</div>
+                            <div>Protocol:</div><div>SLEEP compound, 14-day trial</div>
+                            <div>Baseline REM:</div><div>12% of total cycle</div>
+                            <div>Post-trial REM:</div><div style="color: var(--accent);">24% (Optimal)</div>
+                        </div>
+                        <p style="font-style: italic; font-size: 1.1rem; color: var(--text-high); line-height: 1.6;">"The wearable caught my HRV spike at 3 AM. By 3:05, I was back asleep."</p>
+                        <button class="btn-clinical" data-modal="case_0102" style="margin-top: 2rem; padding: 0.8rem 1.5rem; font-size: 0.7rem;">READ FULL CASE BRIEF <span class="scan-line"></span></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7: Vision -->
+        <section id="vision">
+            <div class="container">
+                <div style="text-align: center; margin-bottom: 4rem;">
+                    <div class="glass-tag"><span class="label">SECTOR 07 // THE VISION</span></div>
+                </div>
+                <div class="science-split" style="grid-template-columns: repeat(3, 1fr); gap: 2rem;">
+                    <div class="surgical-card">
+                        <h4 style="color: var(--accent); margin-bottom: 1rem;">2026</h4>
+                        <p style="font-size: 0.9rem;">Beta Launch. Embedding Scentia in 10 flagship premium rehab centers.</p>
+                    </div>
+                    <div class="surgical-card">
+                        <h4 style="color: var(--accent); margin-bottom: 1rem;">2027</h4>
+                        <p style="font-size: 0.9rem;">Biometric Integration. Apple Watch HRV triggers for automatic scent release.</p>
+                    </div>
+                    <div class="surgical-card">
+                        <h4 style="color: var(--accent); margin-bottom: 1rem;">2028</h4>
+                        <p style="font-size: 0.9rem;">Global Expansion. Positioned as public-health standard in mass-transit lounges.</p>
+                    </div>
+                </div>
+
+                <!-- Global Map -->
+                <div style="margin-top: 4rem; position: relative; height: 300px; background: radial-gradient(circle at center, rgba(168,195,188,0.05) 0%, transparent 70%); border: 1px solid rgba(255,255,255,0.05); overflow: hidden; border-radius: 8px;">
+                    <div class="map-grid" style="position: absolute; top:0; left:0; width: 100%; height: 100%; background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 20px 20px;"></div>
+                    <div class="map-node" style="position: absolute; top: 40%; left: 20%;"></div>
+                    <div class="map-node" style="position: absolute; top: 45%; left: 25%;"></div>
+                    <div class="map-node" style="position: absolute; top: 35%; left: 45%;"></div>
+                    <div class="map-node active" style="position: absolute; top: 38%; left: 48%;"></div>
+                    <div class="map-node" style="position: absolute; top: 50%; left: 75%;"></div>
+                    <div class="map-node" style="position: absolute; top: 60%; left: 80%;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7.5: Modality Comparison (NEW) -->
+        <section id="comparison" style="padding: 6rem 0; background: linear-gradient(180deg, transparent, rgba(5,7,10,0.8)); border-top: 1px solid rgba(255,255,255,0.05);">
+            <div class="container">
+                <div class="glass-tag" style="margin-bottom: 2rem;"><span class="label">SECTOR 07.5 // PARADIGM SHIFT</span></div>
+                <h2 style="font-size: 2.5rem; margin-bottom: 4rem;">BEYOND THE STATUS QUO</h2>
+                
+                <div class="surgical-card" style="padding: 0; overflow: hidden; overflow-x: auto;">
+                    <table style="width: 100%; min-width: 700px; border-collapse: collapse; text-align: left;">
+                        <thead>
+                            <tr style="background: rgba(0,0,0,0.4); border-bottom: 1px solid var(--accent); font-family: var(--font-tech); font-size: 0.8rem; letter-spacing: 0.1em; color: var(--text-mid);">
+                                <th style="padding: 1.5rem; width: 25%;">METRIC</th>
+                                <th style="padding: 1.5rem; width: 25%; color: var(--accent);">SCENTIA</th>
+                                <th style="padding: 1.5rem; width: 25%;">PHARMA (SSRI)</th>
+                                <th style="padding: 1.5rem; width: 25%;">TRADITIONAL MEDITATION</th>
+                            </tr>
+                        </thead>
+                        <tbody style="font-size: 0.9rem; color: var(--text-high);">
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                <td style="padding: 1.5rem; color: var(--text-mid);">Onset Time</td>
+                                <td style="padding: 1.5rem; font-weight: 600; color: var(--accent-bright);">4.8 Seconds</td>
+                                <td style="padding: 1.5rem;">4–6 Weeks</td>
+                                <td style="padding: 1.5rem;">20+ Minutes</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                <td style="padding: 1.5rem; color: var(--text-mid);">Personalization</td>
+                                <td style="padding: 1.5rem;">100% Biometric Match</td>
+                                <td style="padding: 1.5rem;">Generic / Trial & Error</td>
+                                <td style="padding: 1.5rem;">None</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                <td style="padding: 1.5rem; color: var(--text-mid);">Side Effects</td>
+                                <td style="padding: 1.5rem;">None Identified</td>
+                                <td style="padding: 1.5rem; color: #ff4a4a;">Significant (Lethargy, Fog)</td>
+                                <td style="padding: 1.5rem;">None</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                <td style="padding: 1.5rem; color: var(--text-mid);">Delivery Method</td>
+                                <td style="padding: 1.5rem;">Olfactory / Non-Ingested</td>
+                                <td style="padding: 1.5rem;">Systemic / Digested</td>
+                                <td style="padding: 1.5rem;">Behavioral</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 1.5rem; color: var(--text-mid);">Autonomous Triggers</td>
+                                <td style="padding: 1.5rem; color: var(--accent);">✓ HRV-Linked API</td>
+                                <td style="padding: 1.5rem;">✗ Manual Dosage</td>
+                                <td style="padding: 1.5rem;">✗ Conscious Effort</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 8: Pricing -->
+        <section id="pricing" style="min-height: auto; padding: 100px 0 80px;">
+            <div class="container">
+                <span class="label" style="text-align: center; display: block; margin-bottom: 2rem;">SECTOR 08 // THE ACCESS</span>
+                <div class="price-grid">
+                    <div class="price-item">
+                        <h4 style="font-size: 0.7rem; color: var(--text-low); letter-spacing: 0.2em;">INDIVIDUAL_ONBOARDING</h4>
+                        <div class="price-value">$499</div>
+                        <p style="color: var(--text-mid); font-size: 0.8rem; margin-bottom: 3rem;">Full 7-day kit, lab analysis, and personalized bio-mapping.</p>
+                        <button class="btn-clinical" style="width: 100%;">
+                            Initiate
+                            <span class="bracket-bottom-left"></span>
+                            <span class="bracket-bottom-right"></span>
+                            <span class="scan-line"></span>
+                        </button>
+                    </div>
+                    <div class="price-item" style="background: var(--surface);">
+                        <h4 style="font-size: 0.7rem; color: var(--accent); letter-spacing: 0.2em;">SUBSCRIBER_LOOP</h4>
+                        <div class="price-value">$199<span style="font-size: 1rem; color: var(--text-low);">+$65/mo</span></div>
+                        <p style="color: var(--text-mid); font-size: 0.8rem; margin-bottom: 3rem;">IoT Smart Hub + Monthly personalized cartridge refills.</p>
+                        <button class="btn-clinical" style="width: 100%; border-color: var(--accent);">
+                            Subscribe
+                            <span class="bracket-bottom-left"></span>
+                            <span class="bracket-bottom-right"></span>
+                            <span class="scan-line"></span>
+                        </button>
+                    </div>
+                    <div class="price-item">
+                        <h4 style="font-size: 0.7rem; color: var(--text-low); letter-spacing: 0.2em;">ENTERPRISE_B2B</h4>
+                        <div class="price-value">$15k<span style="font-size: 1rem; color: var(--text-low);">/yr</span></div>
+                        <p style="color: var(--text-mid); font-size: 0.8rem; margin-bottom: 3rem;">10-room facility deployment + relapse prevention protocols.</p>
+                        <button class="btn-clinical" style="width: 100%;">
+                            Inquire
+                            <span class="bracket-bottom-left"></span>
+                            <span class="bracket-bottom-right"></span>
+                            <span class="scan-line"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 9: The Council -->
+        <section id="council" style="min-height: auto; padding: 6rem 0; border-top: 1px solid rgba(255,255,255,0.05); background: linear-gradient(0deg, rgba(5,7,10,0.8), transparent);">
+            <div class="container">
+                <div class="glass-tag" style="margin-bottom: 2rem;"><span class="label">SECTOR 09 // THE COUNCIL</span></div>
+                <h2 style="font-size: 2.5rem; margin-bottom: 4rem;">CLINICAL &amp; ADVISORY BOARD</h2>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;">
+                    <div style="display: flex; gap: 2rem; align-items: center;">
+                        <div style="width: 100px; height: 100px; border-radius: 50%; border: 1px solid var(--accent); background: url('https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=200&auto=format&fit=crop') center/cover; filter: grayscale(100%) contrast(1.2); flex-shrink: 0;"></div>
+                        <div>
+                            <h3 style="font-size: 1.2rem; margin-bottom: 0.2rem;">DR. ELENA ROSTOVA</h3>
+                            <div style="font-family: var(--font-tech); font-size: 0.7rem; color: var(--accent); letter-spacing: 0.1em; margin-bottom: 1rem;">PHD NEUROPHARMACOLOGY // FORMER NIMH FELLOW</div>
+                            <p style="font-size: 0.9rem; color: var(--text-mid); font-style: italic; line-height: 1.5;">"The amygdala bypass is real. Scentia's delivery vector is unprecedented in clinical literature."</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 2rem; align-items: center;">
+                        <div style="width: 100px; height: 100px; border-radius: 50%; border: 1px solid var(--accent); background: url('https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=200&auto=format&fit=crop') center/cover; filter: grayscale(100%) contrast(1.2); flex-shrink: 0;"></div>
+                        <div>
+                            <h3 style="font-size: 1.2rem; margin-bottom: 0.2rem;">DR. MARCUS VANCE</h3>
+                            <div style="font-family: var(--font-tech); font-size: 0.7rem; color: var(--accent); letter-spacing: 0.1em; margin-bottom: 1rem;">MD, PSYCHIATRY, STANFORD // 40+ PUBLISHED PAPERS</div>
+                            <p style="font-size: 0.9rem; color: var(--text-mid); font-style: italic; line-height: 1.5;">"This is exactly the non-systemic intervention that the pharmaceutical industry should have built 20 years ago."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 10: Trust -->
+        <section id="trust">
+            <div class="container">
+                <div style="max-width: 800px; margin-bottom: 6rem;">
+                    <div class="glass-tag"><span class="label">SECTOR 10 // THE TRUST</span></div>
+                    <h2 class="h-l">Encrypted <br><span class="text-gradient">Bio-Security.</span></h2>
+                    <p style="color: var(--text-mid); font-weight: 200; font-size: 1.8rem; line-height: 1.3;">
+                        You are not the product. Your raw pheromone signature, HRV data, and biosample profile are legally yours. Always. <span style="color: var(--text-high); font-weight: 400;">We are the custodians — not the owners.</span>
+                    </p>
+                </div>
+
+                <!-- 4 Core Security Pillars -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; margin-bottom: 6rem;">
+                    <div class="surgical-card" style="padding: 2rem;">
+                        <h4 style="font-family: var(--font-tech); font-size: 0.7rem; color: var(--accent); margin-bottom: 1rem; letter-spacing: 0.2em;">HIPAA_GRADE</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-mid);">AES-256 end-to-end encryption on all biodata in transit and at rest. Clinical-grade, same standard as hospital patient records.</p>
+                    </div>
+                    <div class="surgical-card" style="padding: 2rem;">
+                        <h4 style="font-family: var(--font-tech); font-size: 0.7rem; color: var(--accent); margin-bottom: 1rem; letter-spacing: 0.2em;">IFRA_COMPLIANT</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-mid);">All synthesized compounds meet International Fragrance Association safety thresholds. Every batch is third-party tested before dispatch.</p>
+                    </div>
+                    <div class="surgical-card" style="padding: 2rem;">
+                        <h4 style="font-family: var(--font-tech); font-size: 0.7rem; color: var(--accent); margin-bottom: 1rem; letter-spacing: 0.2em;">ZERO_RETENTION</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-mid);">Raw biosample data is permanently purged from lab servers within 72 hours of synthesis. Only your molecular profile is retained — and only with your active consent.</p>
+                    </div>
+                    <div class="surgical-card" style="padding: 2rem;">
+                        <h4 style="font-family: var(--font-tech); font-size: 0.7rem; color: var(--accent); margin-bottom: 1rem; letter-spacing: 0.2em;">SOVEREIGN_DATA</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-mid);">You own it. You can export your full biodata package, request complete deletion, or pause data collection at any time via the app. No questions asked. No lock-in.</p>
+                    </div>
+                </div>
+
+                <!-- Data Architecture Visual (Centerpiece) -->
+                <div style="margin: 8rem 0; text-align: center;">
+                    <h3 style="font-family: var(--font-tech); font-size: 0.7rem; color: var(--text-low); margin-bottom: 4rem; letter-spacing: 0.4em;">SYSTEM_ARCHITECTURE // DATA_FLOW</h3>
+                    
+                    <div class="architecture-diagram" style="max-width: 1000px; margin: 0 auto; position: relative;">
+                        <!-- Custom CSS/SVG Diagram will be styled in style.css -->
+                        <div style="font-family: monospace; font-size: 0.8rem; color: var(--accent); white-space: pre; display: inline-block; text-align: left; background: rgba(14,18,26,0.5); padding: 3rem; border: 1px solid var(--border); border-radius: 4px; line-height: 1.5;">
+[YOUR BODY]
+    │
+    ▼
+[Wearable Sensor] ──► <span style="color: var(--text-low);">encrypted on-device
+                      before transmission</span>
+    │
+    ▼
+[Scentia Secure Enclave]
+    │
+    ├──► [YOUR PROFILE]          <span style="color: var(--text-high);">← You own this</span>
+    │    <span style="color: var(--text-low);">Molecular recipe only.
+    │    No raw biometrics stored.</span>
+    │
+    └──► [Lab Synthesis Queue]   <span style="color: var(--text-high);">← Anonymised ID only</span>
+         <span style="color: var(--text-low);">No name. No address.
+         Single-use synthesis token.</span>
+
+THIRD PARTIES:  <span style="color: #ff4a4a;">✗ NEVER</span>
+DATA BROKERS:   <span style="color: #ff4a4a;">✗ NEVER</span>  
+ADVERTISERS:    <span style="color: #ff4a4a;">✗ NEVER</span>
+INSURERS:       <span style="color: #ff4a4a;">✗ NEVER</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Vault UI (Integrated) -->
+                <div class="vault-container" style="margin: 6rem 0; position: relative; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; min-height: 250px;">
+                    <div class="vault-inner-data" style="padding: 3rem; background: #05070a; height: 100%; display: flex; align-items: center; justify-content: center;">
+                        <div style="font-family: var(--font-tech); font-size: 0.8rem; color: var(--accent); text-align: center;">
+                            <div style="font-size: 1.2rem; margin-bottom: 1rem;">SECURE ENCLAVE STATUS: ACTIVE</div>
+                            <p style="color: var(--text-low);">Press the decrypt button to verify your profile ownership certificate.</p>
+                        </div>
+                    </div>
+                    <div class="vault-door vault-door-left" style="position: absolute; top: 0; left: 0; width: 50%; height: 100%; background: #0a0e14; border-right: 2px solid var(--accent); display: flex; align-items: center; justify-content: flex-end; padding-right: 2rem; transition: transform 1.5s cubic-bezier(0.8, 0, 0.2, 1); z-index: 2; box-shadow: inset -10px 0 20px rgba(0,0,0,0.8);">
+                        <div style="font-family: var(--font-tech); font-size: 0.6rem; color: var(--text-low); letter-spacing: 0.3em; writing-mode: vertical-rl; transform: rotate(180deg);">RESTRICTED_ACCESS</div>
+                    </div>
+                    <div class="vault-door vault-door-right" style="position: absolute; top: 0; right: 0; width: 50%; height: 100%; background: #0a0e14; border-left: 2px solid var(--accent); display: flex; align-items: center; justify-content: flex-start; padding-left: 2rem; transition: transform 1.5s cubic-bezier(0.8, 0, 0.2, 1); z-index: 2; box-shadow: inset 10px 0 20px rgba(0,0,0,0.8);">
+                        <div style="font-family: var(--font-tech); font-size: 0.6rem; color: var(--text-low); letter-spacing: 0.3em; writing-mode: vertical-rl;">PROTOCOL_10</div>
+                    </div>
+                    <button id="btn-vault-open" class="btn-clinical" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 10; background: #0a0e14; box-shadow: 0 0 30px rgba(0,0,0,0.8);">
+                        DECRYPT BIO-VAULT
+                        <span class="bracket-bottom-left"></span>
+                        <span class="bracket-bottom-right"></span>
+                        <span class="scan-line"></span>
+                    </button>
+                </div>
+
+                <!-- User Rights Protocol Cards -->
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-bottom: 8rem;">
+                    <div class="surgical-card" style="padding: 2.5rem; border-color: rgba(168,195,188,0.1);">
+                        <h4 style="font-family: var(--font-tech); font-size: 0.7rem; color: var(--text-low); margin-bottom: 1.5rem; letter-spacing: 0.2em;">RIGHT_01 // EXPORT</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-mid); line-height: 1.6;">Download your complete biodata package as a clinical PDF at any time. Turnaround: under 24 hours.</p>
+                    </div>
+                    <div class="surgical-card" style="padding: 2.5rem; border-color: rgba(168,195,188,0.1);">
+                        <h4 style="font-family: var(--font-tech); font-size: 0.7rem; color: var(--text-low); margin-bottom: 1.5rem; letter-spacing: 0.2em;">RIGHT_02 // DELETE</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-mid); line-height: 1.6;">Full erasure from all Scentia systems. Synthesis recipe, profile, HRV logs — gone. Compliance: 30-day window.</p>
+                    </div>
+                    <div class="surgical-card" style="padding: 2.5rem; border-color: rgba(168,195,188,0.1);">
+                        <h4 style="font-family: var(--font-tech); font-size: 0.7rem; color: var(--text-low); margin-bottom: 1.5rem; letter-spacing: 0.2em;">RIGHT_03 // FREEZE</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-mid); line-height: 1.6;">Pause all data collection and retention without cancelling your subscription. Your hub still works. We just stop listening.</p>
+                    </div>
+                </div>
+
+                <!-- Witty Legal Disclaimer Block -->
+                <div style="background: rgba(14,18,26,0.3); border: 1px solid var(--border); padding: 4rem; border-radius: 4px; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-bottom: 6rem;">
+                    <div>
+                        <h4 style="font-family: var(--font-tech); font-size: 0.8rem; color: #ff4a4a; margin-bottom: 2rem; letter-spacing: 0.2em;">WHAT WE WILL NEVER DO:</h4>
+                        <ul style="list-style: none; font-size: 0.9rem; color: var(--text-mid); line-height: 2.2;">
+                            <li style="display: flex; gap: 1rem;"><span style="color: #ff4a4a;">✗</span> Sell it to pharmaceutical companies</li>
+                            <li style="display: flex; gap: 1rem;"><span style="color: #ff4a4a;">✗</span> Share it with your health insurer</li>
+                            <li style="display: flex; gap: 1rem;"><span style="color: #ff4a4a;">✗</span> Use it to train AI models (without opt-in)</li>
+                            <li style="display: flex; gap: 1rem;"><span style="color: #ff4a4a;">✗</span> Retain raw biosamples beyond synthesis</li>
+                            <li style="display: flex; gap: 1rem;"><span style="color: #ff4a4a;">✗</span> Link profile to identity in lab queue</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="font-family: var(--font-tech); font-size: 0.8rem; color: var(--accent); margin-bottom: 2rem; letter-spacing: 0.2em;">WHAT WE WILL DO:</h4>
+                        <ul style="list-style: none; font-size: 0.9rem; color: var(--text-mid); line-height: 2.2;">
+                            <li style="display: flex; gap: 1rem;"><span style="color: var(--accent);">✓</span> Guard it like it's our own biology</li>
+                            <li style="display: flex; gap: 1rem;"><span style="color: var(--accent);">✓</span> Give it back the moment you ask</li>
+                            <li style="display: flex; gap: 1rem;"><span style="color: var(--accent);">✓</span> Destroy it the moment you're done with us</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Compliance Badges Row -->
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 2rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 4rem;">
+                    <div style="font-family: var(--font-tech); font-size: 0.8rem; color: var(--text-low); display: flex; gap: 3rem;">
+                        <span>[ HIPAA ]</span>
+                        <span>[ IFRA ]</span>
+                        <span>[ GDPR ]</span>
+                        <span>[ ISO 27001 ]</span>
+                        <span>[ SOC 2 TYPE II* ]</span>
+                    </div>
+                    <div style="font-family: var(--font-tech); font-size: 0.6rem; color: var(--text-low); font-style: italic;">
+                        *In certification. Expected Q3 2026.
+                    </div>
+                </div>
+
+                <!-- Closing CTA -->
+                <div style="text-align: center;">
+                    <p style="font-family: var(--font-tech); font-size: 0.8rem; color: var(--text-low); margin-bottom: 2rem; letter-spacing: 0.1em;">Questions about how your data is handled?</p>
+                    <div style="display: flex; justify-content: center; gap: 2rem; margin-bottom: 3rem;">
+                        <button class="btn-clinical">
+                            READ THE FULL DATA CHARTER
+                            <span class="bracket-bottom-left"></span>
+                            <span class="bracket-bottom-right"></span>
+                            <span class="scan-line"></span>
+                        </button>
+                        <button class="btn-clinical">
+                            CONTACT OUR DATA OFFICER
+                            <span class="bracket-bottom-left"></span>
+                            <span class="bracket-bottom-right"></span>
+                            <span class="scan-line"></span>
+                        </button>
+                    </div>
+                    <div style="font-family: monospace; font-size: 0.7rem; color: var(--text-low);">
+                        data@scentia.com // PGP key available on request
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer style="padding: 100px 0 60px; border-top: 1px solid var(--border);">
+            <div class="container">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div style="font-size: 0.7rem; color: var(--text-low);">SCENTIA BIOTECH INC. // EST. 2026 // LUCKNOW → GLOBAL</div>
+                    <div style="font-size: 0.7rem; color: var(--text-mid); letter-spacing: 0.1em;">HIPAA_GRADE // IFRA_COMPLIANT</div>
+                </div>
+                <div style="margin-top: 4rem; font-size: 0.6rem; color: var(--text-low); max-width: 600px;">
+                    SEED ROUND: $2M // Lead investor inquiries via <a href="#" class="btn-clinical" style="all:unset; cursor:pointer; color: var(--accent); text-decoration: none;">[secure modal]</a>. Data handled with strict withdrawal rights. SECURE_CHANNEL: info@scentia.com // PGP available.
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
